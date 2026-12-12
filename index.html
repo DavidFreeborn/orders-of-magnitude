@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050912">
+<title>Orders of Magnitude · An interactive 3D atlas</title>
+<meta name="description" content="Explore lengths from the Planck scale to the observable universe. Rotate 3D models, compare their sizes and check the science behind each measurement.">
+<link rel="canonical" href="https://davidfreeborn.github.io/orders-of-magnitude/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Orders of Magnitude · An interactive 3D atlas">
+<meta property="og:description" content="Compare a molecule, a thunderstorm and a galaxy on a single scale from the Planck length to the observable universe.">
+<meta property="og:url" content="https://davidfreeborn.github.io/orders-of-magnitude/">
+<meta property="og:image" content="https://davidfreeborn.github.io/orders-of-magnitude/preview.png">
+<meta property="og:image:alt" content="A water molecule and its neighbours at the same scale, showing model electron clouds and bonds.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="orbit.svg" type="image/svg+xml">
+<style id="tool-shell">@font-face{font-family:'EB Garamond';src:url('fonts/eb-garamond-v33-normal-latin.woff2') format('woff2');font-style:normal;font-weight:400 800;font-display:swap}
+
+:root { --tool-serif: "EB Garamond", Georgia, "Times New Roman", serif; --tool-sans: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.tool-navigation { box-sizing:border-box; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 20px; flex:0 0 auto; width:100%; margin:0; padding:8px clamp(12px,2vw,24px); min-height:48px; border:0; border-bottom:1px solid #d0d0d0; background:#fff; color:#222; position:relative; z-index:20; }
+.tool-navigation a { font:14px/1.5 var(--tool-sans); color:#222; text-decoration:underline; text-underline-offset:3px; padding:4px 0; }
+.tool-page :is(button, select, input, textarea, label, summary) { font-family:var(--tool-sans)!important; font-size:14px!important; }
+.tool-page :is(button, select, textarea, input:not([type=range]):not([type=checkbox]):not([type=radio])) { border-radius:2px; }
+.tool-page :is(button,select,summary) { min-height:36px; }
+.tool-page h1 { font-family:var(--tool-serif); font-size:32px; line-height:1.2; font-weight:500; letter-spacing:normal; }
+.tool-page :is(h2,h3) { font-family:var(--tool-serif); }
+.tool-page :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible { outline:2px solid #222!important; outline-offset:3px; box-shadow:0 0 0 3px #fff!important; }
+.tool-page .tool-methodology { box-sizing:border-box; grid-column:1 / -1; width:100%; max-width:none; margin:24px 0 0; padding:16px 0; border:0; border-top:1px solid #bbb; border-radius:0; background:transparent; color:#222; font:18px/1.55 var(--tool-serif); text-align:left; }
+.tool-page .tool-methodology > summary { cursor:pointer; font:400 21px/1.4 var(--tool-serif)!important; letter-spacing:normal; text-transform:none; }
+.tool-page .tool-methodology h3 { margin:20px 0 6px; font:400 20px/1.4 var(--tool-serif); letter-spacing:normal; text-transform:none; }
+.tool-page .tool-methodology :is(p,li) { max-width:none; font:inherit; }
+.tool-page .tool-methodology p { margin:8px 0; }
+.tool-page .tool-methodology a { color:inherit; text-decoration:underline; text-underline-offset:3px; }
+.tool-page .tool-methodology .equation { overflow-x:auto; padding:10px 0; font-size:17px; }
+.tool-page .tool-methodology table { width:100%; border-collapse:collapse; font:inherit; }
+.tool-page .tool-methodology :is(th,td) { padding:8px; border-bottom:1px solid #ddd; text-align:left; font-weight:400; vertical-align:top; }
+@media(max-width:600px) { .tool-page :is(button,select,summary) { min-height:44px; } }
+@media(prefers-reduced-motion:reduce) { .tool-page *, .tool-page *::before, .tool-page *::after { scroll-behavior:auto!important; transition:none!important; } }
+
+/* Tool-specific styles */
+</style>
+<link rel="stylesheet" href="atlas.css">
+</head>
+<body>
+<main>
+<div class="exploring" id="atlas" aria-label="Scale explorer">
+  <div id="sky" aria-hidden="true"><div id="dust"></div><canvas id="stars"></canvas></div>
+  <header>
+    <a class="brand" href="#suit" id="brand" aria-label="Orders of Magnitude, return to human scale">
+      <img src="orbit.svg" width="48" height="48" alt="">
+      <h1>Orders <i>of</i> Magnitude</h1>
+    </a>
+    <nav class="actions" aria-label="Explorer">
+      <button id="open-index" title="Browse and search objects (I)" aria-label="Object index"><svg><use href="#i-grid"/></svg><span>Object index</span></button>
+      <button id="compare" title="Compare two objects (C)" aria-label="Compare" aria-pressed="false"><svg><use href="#i-compare"/></svg><span>Compare</span></button>
+      <div class="rule"></div>
+      <button id="guide" aria-label="Guide and methodology" title="Guide and methodology (?)"><svg><use href="#i-help"/></svg></button>
+      <button id="fullscreen" aria-label="Enter fullscreen" title="Fullscreen (F)"><svg><use href="#i-expand"/></svg></button>
+    </nav>
+  </header>
+  <section id="exhibit" aria-labelledby="name">
+    <div id="caption">
+      <div class="eyebrow" id="group"></div>
+      <h2 id="name">Apollo 11 suit</h2>
+      <div id="dimension"><span id="value">1.91 m</span><span id="metric">height</span></div>
+      <div id="massline" hidden></div>
+      <p id="story"></p>
+      <div id="represent" role="group" aria-label="Molecular representation" hidden>
+        <button id="sticks">Ball and stick</button>
+        <button id="structure">Electron cloud</button>
+        <button id="filled">Space filling</button>
+      </div>
+      <div id="caption-foot"><button id="inspect" title="Inspect this object on its own">Inspect object <svg><use href="#i-expand"/></svg></button><button id="details">Details &amp; sources <svg><use href="#i-out"/></svg></button><span id="evidence"></span></div>
+    </div>
+    <div id="viewport" tabindex="0" role="group" aria-label="Interactive 3D view, drag to rotate or use arrow keys">
+      <div id="scenery" aria-hidden="true"></div>
+      <canvas id="model" aria-describedby="story" role="img"></canvas>
+      <div id="fallback" hidden aria-hidden="true"><img alt=""><img alt=""></div>
+      <img id="poster" src="suit.webp" alt="" fetchpriority="high">
+      <div id="labels" role="group" aria-label="Objects in view"></div>
+      <div id="focusmark" aria-hidden="true" hidden></div>
+      <div id="loading" role="status" hidden>Loading model…</div>
+      <svg id="segment" aria-hidden="true" hidden><line class="under"/><line class="over"/><circle r="4"/><circle r="4"/></svg>
+      <div id="reference" hidden aria-hidden="true"></div>
+      <div id="temp" hidden><span>−200 µK</span><i></i><span>+200 µK</span></div>
+      <div id="pick-label" hidden></div>
+      <div id="pair" hidden><button id="pairA"></button><button id="pairB"></button></div>
+    </div>
+    <div id="view-controls" aria-label="View controls">
+      <button id="plus" aria-label="Zoom in" title="Zoom in (+)"><svg><use href="#i-plus"/></svg></button>
+      <button id="minus" aria-label="Zoom out" title="Zoom out (−)"><svg><use href="#i-minus"/></svg></button>
+      <button id="measure-line" title="Show measured length (M)" aria-label="Show measured length" aria-pressed="false" hidden><svg><use href="#i-measure"/></svg></button>
+      <button id="reset-view" aria-label="Reset camera" title="Reset camera (R)"><svg><use href="#i-reset"/></svg></button>
+      <button id="home" aria-label="Return to human scale" title="Return to human scale (H)"><svg><use href="#i-person"/></svg></button>
+    </div>
+    <div id="breadth" aria-label="Width of the shared view"><i></i><span id="widthtext"></span><i></i></div>
+    <div id="readout" hidden></div>
+    <div id="mode" hidden><button id="leave"><svg><use href="#i-close"/></svg><span id="leavetext">Exit comparison</span></button></div>
+  </section>
+  <section id="navigation" aria-label="Explore by size">
+    <div id="scale">
+      <button id="smaller" title="Smaller example (←) · Hold to keep zooming" aria-label="Previous smaller example"><svg><use href="#i-left"/></svg></button>
+      <div id="track">
+        <div id="ticks" aria-hidden="true"></div>
+        <div id="marker" aria-hidden="true"></div>
+        <input id="ranger" aria-label="Logarithm of reference length in metres" type="range" min="-35" max="27" step="any" value="0.28">
+        <div id="tip" hidden></div>
+      </div>
+      <button id="larger" title="Larger example (→) · Hold to keep zooming" aria-label="Next larger example"><svg><use href="#i-right"/></svg></button>
+    </div>
+    <div id="landmarks" role="group" aria-label="Jump to a landmark"></div>
+  </section>
+  <div class="sr" id="announcement" aria-live="polite" aria-atomic="true"></div>
+  <noscript>JavaScript is required for the interactive 3D view.</noscript>
+  <dialog id="panel" aria-labelledby="heading">
+    <div id="panel-head"><h2 id="heading"></h2><button id="close" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+    <div id="choosers" hidden><button id="choose-a"><b>A</b><span></span></button><button id="choose-b"><b>B</b><span></span></button></div>
+    <div id="scope" role="group" aria-label="Show examples" hidden>
+      <button data-scope="all" aria-pressed="true">All examples</button>
+      <button data-scope="here" aria-pressed="false">In view</button>
+      <button data-scope="new" aria-pressed="false">New examples</button>
+    </div>
+    <div id="searchrow" hidden><label><svg><use href="#i-search"/></svg><input type="search" id="search" aria-label="Search objects" placeholder="Search by name or unit" autocomplete="off"></label><select aria-label="Filter by group" id="category"><option value="">All groups</option></select></div>
+    <div id="content"></div>
+  </dialog>
+</div>
+<footer>
+  <nav class="tool-navigation" aria-label="Interactive tools"><a href="https://www.davidpeterwallisfreeborn.com/fun/">← Back to Interactive Tools</a></nav>
+  <details class="tool-methodology" id="methods"><summary>Model and methodology</summary>
+    <div id="methodtext">
+      <h3>Inspiration and scope</h3>
+      <p>Orders of Magnitude was inspired by <a href="https://scaleofuniverse.com/">The Scale of the Universe</a>, created by <a href="https://ippog.org/ippog_resource_database/scale-universe-2">Cary and Michael Huang</a>. Their work introduced many people to the idea of travelling through orders of magnitude with a continuous zoom. This independent atlas brings that idea to measured 3D models, astronomical surveys and direct comparisons.</p>
+      <h3>Lengths and images</h3>
+      <p>The main view shows a continuous change in scale. Each object has a fixed place relative to its neighbours. Scroll or pinch to move between them. The bracket under the view gives its full width. The number line tracks the reference length for framing an example. Allowing space for rings, labels and neighbours makes the field wider than that length. The gold corners indicate the selected object. Select a neighbour without changing scale, or choose Inspect object to centre one model. The main journey includes a selection of examples. The Object index also holds related measurements, such as additional coins, paper sizes and orbits. Selecting an extra example inserts it alongside its neighbours. Choose In view for a list of visible objects, including those with too little space for a label.</p>
+      <p>The atlas compares one linear measure per entry. Read the label beside each value to distinguish a diameter, a height, a wavelength and a distance between objects. The ruler button (M) shows a gold bar equal to the named measurement at the current screen scale. It stays parallel to the screen as the object turns. A shorter reference is explicitly labelled when the full bar cannot fit. A dotted line also follows the actual atom centres for supported molecules. Its projection shortens when tilted. A bond runs from centre to centre, so the drawn spheres extend beyond both ends. A mean diameter, the length of a curved wall and a half-light span each describe different features. Read Details &amp; sources for the precise definition. The spacing between neighbouring objects on screen has no physical meaning.</p>
+      <p>Masses come from published values or stated estimates. The dalton (Da) is a convenient unit for a molecule, about 1.66 × 10⁻²⁷ kg. A solar mass is the mass of our Sun. For spacecraft, the listed configuration matters. Mass stays the same on the Moon even though the gravitational force is smaller. For a wavelength, we give the rest mass of the associated particle where applicable. A separation or a survey window has no single object mass. Details &amp; sources explains omissions.</p>
+      <p>Equal intervals on the numbered scale represent equal factors of ten in metres. The pictures beneath it are shortcuts, each fitted to its own frame. In the large gaps between measured examples, wire grids give reference lengths. A grid edge is a chosen measuring stick. We have no evidence that spacetime consists of little cubes.</p>
+      <h3>Reading the models</h3>
+      <p>The Apollo suit is a digitised museum object. Spacecraft use engineering illustrations. Planet surfaces use texture maps, with simulated lighting and, on Earth, a separate cloud layer and night emission. Textures may combine different observations or use adjusted colours. The stars in the background are decorative. The viewer reuses projections of the same 3D models for neighbours and during fast zooms. Select an object to turn its live geometry. The larger texture maps for the suit load in close-up and comparison. Several moon mosaics have blank areas where imagery is missing.</p>
+      <h3>Atoms, molecules and proteins</h3>
+      <p>Switch between views in the main scene, in close-up or in a comparison. In <b>Electron cloud</b>, the translucent surface joins points with the same estimated electron density, 0.15 electrons per cubic ångström. The model adds the densities of isolated atoms at the positions shown. It neglects changes in density when bonds form. Salt uses ion densities. The surface is one choice of contour in a continuous distribution.</p>
+      <p>In <b>Ball and stick</b>, the spheres mark atomic sites. They use one fifth of each element’s contact radius. In close-up and molecular comparisons, <b>Space filling</b> shows the full radii. For example, the radius of an oxygen marker is 30.4 pm in the first view and 152 pm in the second, in both water and carbon monoxide. Ideal coordinates come from the <a href="https://www.wwpdb.org/data/ccd">wwPDB Chemical Component Dictionary</a> or stated reference geometries. The independent-atom model uses <a href="https://github.com/JFurness1/AtomicOrbitals">Furness and Lehtola’s tabulation of atomic orbitals</a>.</p>
+      <p>For hydrogen, dots sample the probability of finding one electron. <b>Orbital</b> adds contours at 7% of peak density. The two colours of the lobes distinguish opposite signs of the wavefunction. For proteins and nucleic acids, <b>Backbone</b> follows the deposited chains. Ribbon widths help reveal folds. Point to a marked atom or chain to identify it.</p>
+      <p>For deposited molecular structures, the span is the longest three-dimensional distance between selected atom centres. The calculation uses the first model and ATOM records, with selected additions for haem, oxygen, the fluorescent chromophore, hydroxyproline and modified RNA residues. It leaves out hydrogen, deuterium and water. Where positions vary, we use unlabelled or A locations. For albumin we select chain A.</p>
+      <h3>Weather, geography and living things</h3>
+      <p>The two example clouds use three-dimensional density fields. The renderer follows light through these volumes and shades the denser regions. Their widths illustrate typical scales. For Hurricane Isabel, the cloud pattern comes from <a href="https://science.nasa.gov/earth/earth-observatory/hurricane-isabel-12148/">Aqua MODIS on 17 September 2003</a> via NASA Worldview and GIBS. The height of the cloud layer is illustrative. The arcs mark the reported reach of two wind speeds in the northeast quadrant. The storm was asymmetric.</p>
+      <p>London uses <a href="https://data.london.gov.uk/dataset/london-boroughs-e55pw">GLA borough boundaries</a>. Contains Ordnance Survey data © Crown copyright and database right 2018. <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence</a>. <a href="https://cloudless.eox.at">EOxCloudless</a> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 &amp; 2017), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We reproject the mosaic onto a terrain grid and overlay borough borders.</p>
+      <p>The Roman Empire uses the <a href="https://github.com/AWMC/geodata">Ancient World Mapping Center’s AD 117 reconstruction</a>, based on the Barrington Atlas and © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database Licence</a>, with modern coastlines from Natural Earth. Individual border details are uncertain.</p>
+      <p>Olympus Mons uses the <a href="https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg032/megt90n000fb.lbl">NASA Mars Global Surveyor laser altimetry grid</a>. The terrain has equal vertical and horizontal scales and illustrative colour. Animal sizes come from the references in each entry. Ten animal illustrations, including the bald eagle, use AI-generated meshes from <a href="https://mint.gg/">Mint Modeler</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>). Only the stated dimension is calibrated. Colours, posture and anatomy are approximate. Other animals, microscopic specimens, trees and buildings include hand-built reconstructions.</p>
+      <h3>Stars, orbits and galaxies</h3>
+      <p>The Sun uses a surface map. Other stars use modelled surfaces. The <a href="SPACE-CREDITS.txt">shape and image credits</a> identify the individual mission reconstructions of moons, asteroids and comets. Where shape data are inadequate, a schematic envelope shows the uncertainty instead. Distances use a line between centres. Endpoint markers are generally enlarged. Point to a marker for its label.</p>
+      <p>The gold circle on a black hole denotes the size of the horizon. The larger dark region results from the bending and capture of light. The model assumes zero spin. The smallest two examples are thought experiments. Galactic discs, nebulae and the cosmic web use synthetic particles. Ellipses on dwarf galaxies mark the projected half-light contour. For each galaxy wall the gold bar gives an estimated length along the structure. The points plot a survey region that includes foreground and background galaxies.</p>
+      <h3>Observational maps</h3>
+      <p>The CfA and Sloan Great Wall views plot positions of galaxies from the <a href="https://doi.org/10.26093/cds/vizier.36020100">Tempel et al. SDSS catalogue</a>. Distance along the line of sight is inferred from redshift, which also includes a galaxy’s local motion. Both plots include the foreground and background. Rotate the data to see how viewing angle can turn a sheet into a narrow strip.</p>
+      <p>The nearby-star and Local Group views plot objects from <a href="https://doi.org/10.26093/cds/vizier.36500201">Reylé et al.</a> and <a href="https://doi.org/10.26093/cds/vizier.51440004">McConnachie</a>. Point to a marker to read its name and distance. The <a href="https://doi.org/10.26093/cds/vizier.21990026">2MASS Redshift Survey</a> uses a radial distance estimate cz/H₀. Here z is the measured redshift. The method treats galaxy velocities as if they arose entirely from expansion and cannot resolve local motions. This work uses the VizieR catalogue service at CDS, Strasbourg, France.</p>
+      <p>The microwave sky uses the <a href="https://lambda.gsfc.nasa.gov/product/wmap/dr5/ilc_map_info.html">NASA WMAP nine-year temperature map</a> from LAMBDA. An average of four samples per texture cell converts its HEALPix data into a spherical texture. The colours saturate at deviations of ±200 microkelvin. This map illustrates angular variations on the sky. The shell’s radius comes from a separate calculation.</p>
+      <h3>Cosmological distance</h3>
+      <p>The total size of the Universe is unknown. The largest entry uses the present comoving diameter of our observable region, twice the particle-horizon distance in a flat model with matter, radiation and a cosmological constant. The limit depends on the observer. An opaque early plasma prevents ordinary telescopes from seeing all the way to that horizon.</p>
+      <p class="equation">D = (2c/H₀) ∫₀¹ da / √(Ωᵣ + Ωₘa + ΩΛa⁴)</p>
+      <p>Here D is the diameter, c the vacuum speed of light and a the cosmic scale factor normalised to one today. H₀ is the current expansion rate, 67.4 km/s per megaparsec. The fractions of critical density are Ωₘ = 0.315 for matter, Ωᵣ = 0.000092 for radiation and ΩΛ = 1 − Ωₘ − Ωᵣ for dark energy. Simpson integration with 16,384 intervals gives about 92.3 billion light-years. These rounded inputs and the simplified radiation history give an estimate. Dividing that distance by c does not give the age of the Universe.</p>
+      <p>See the <a href="https://arxiv.org/abs/1807.06209">Planck 2018 parameters</a>, <a href="https://web.mit.edu/8.286/www/lecn18/ln06-euf18-2up.pdf#page=3">MIT’s radiation-density estimate</a> and <a href="https://arxiv.org/abs/astro-ph/0310808">Davis and Lineweaver on cosmological horizons</a>.</p>
+      <h3>Units and precision</h3>
+      <p>The matter estimate multiplies the volume πD³/6 by the mean density Ωₘ × 3H₀²/(8πG). Here G is the gravitational constant and H₀ is converted to inverse seconds. This estimates ordinary and dark matter today in the flat model above.</p>
+      <p>The atlas uses the metre internally. One astronomical unit (AU) equals 149,597,870,700 m. A light-year (ly) is the distance light travels in 365.25 days in vacuum. A parsec (pc) is 648,000/π AU. Mpc and Gpc denote a million and a billion parsecs. Small units include micrometres (µm), nanometres (nm), picometres (pm), femtometres (fm) and attometres (am). Displayed values are rounded. Comparisons use the stored lengths. A representative size is one example within a range.</p>
+      <p><a href="catalogue.csv" download>Download the complete catalogue and sources (CSV)</a>. The file gives model inputs in metres at calculation precision. For meaningful precision and uncertainties, read the display value and the notes.</p>
+      <h3>Additional data and credits</h3>
+      <p>Exoplanet sizes, orbital periods and masses come from the <a href="https://exoplanetarchive.ipac.caltech.edu/docs/pscp_about.html">NASA Exoplanet Archive</a>, operated by Caltech under contract with NASA under the Exoplanet Exploration Program. Their surfaces are artistic interpretations. The <a href="https://ssd.jpl.nasa.gov/sats/phys_par/">JPL satellite tables</a> supply sizes and gravitational parameters.</p>
+      <p>Terrain via <a href="https://www.mapzen.com/blog/terrain-tile-service/">Mapzen Terrain Tiles</a>. SRTM, GMTED2010 and 3DEP terrain data courtesy of the U.S. Geological Survey. Europe terrain data produced using Copernicus data and information funded by the European Union – EU-DEM layers. See <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">source credits</a>.</p>
+      <h3>Models, textures and use</h3>
+      <p><a href="https://access.si.edu/edan-record/3d_package%3Ad8c63ba6-4ebc-11ea-b77f-2e728ce88125">Armstrong Space Suit</a>, National Air and Space Museum, Smithsonian Institution. Transferred from the National Aeronautics and Space Administration. Scan by the Smithsonian Digitization Program Office, with the lunar lighting panorama provided via <a href="https://modelviewer.dev/">Google Model Viewer</a>. This educational visualisation uses the scan subject to <a href="https://www.si.edu/termsofuse">Smithsonian terms</a> and its <a href="https://3d.si.edu/disclaimer">3D disclaimer</a>. Personal, educational and non-commercial use only for this asset.</p>
+      <p>Spacecraft, asteroid shapes and several moon maps come from <a href="https://github.com/nasa/NASA-3D-Resources">NASA 3D Resources and its contributors</a>. Satellite mosaics include USGS, NASA/JPL and Caltech imagery. The Ceres mosaic is from the Dawn mission, credited to NASA/JPL-Caltech/UCLA/MPS/DLR/IDA. Pluto uses New Horizons data from NASA, Johns Hopkins APL and Southwest Research Institute. Titan uses a Cassini mosaic from NASA, JPL-Caltech and the University of Arizona. The eight planet maps, Earth’s Moon, the Sun and the background sky come from <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, projected, shaded and colour-adjusted in the viewer. Molecular coordinates come from the <a href="https://www.rcsb.org/">RCSB Protein Data Bank</a>. Structure identifiers link to each record.</p>
+      <p>Rendered locally using <a href="THREE-LICENSE.txt">Three.js</a> and <a href="DRACO-LICENSE.txt">Draco</a>. Typeset in <a href="fonts/OFL.txt">EB Garamond</a>. No analytics or sign-in.</p>
+    </div>
+  </details>
+</footer>
+</main>
+<svg id="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+  <symbol id="i-compare" viewBox="0 0 24 24"><circle cx="8.5" cy="12" r="7"/><circle cx="15.5" cy="12" r="7"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><path d="M9 9a3 3 0 1 1 4.6 2.53Q12 12.5 12 14m0 2.5v.3"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+  <symbol id="i-contract" viewBox="0 0 24 24"><path d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M5 19 19 5H6m13 0v13"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+  <symbol id="i-measure" viewBox="0 0 24 24"><path d="m2 16 14-14 6 6L8 22zM6 12l3 3m0-6 2 2m1-5 3 3"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M5 5v6h6M5 10a7.6 7.6 0 1 1 1.7 7.3"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="4.8" r="2.2"/><path d="m5 8 7 1 7-1m-7 1v5l-3.3 7M12 14l3.3 7"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+  <symbol id="i-orbit" viewBox="0 0 24 24"><path d="M6 16C.5 12 .5 9 6 7s16-1 16 4c0 4-5 6-12 6m3-3-3 3 3 3"/><circle cx="12" cy="10.6" r="2.6"/></symbol>
+  <symbol id="i-wheel" viewBox="0 0 24 24"><rect x="5.5" y="2" width="13" height="20" rx="6.5"/><path d="M12 6v4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+</svg>
+<script src="atlas.js"></script>
+</body>
+</html>
