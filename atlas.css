@@ -669,3 +669,37 @@ header .brand{margin-right:auto;white-space:nowrap}
  .exploring #caption{height:auto}
  .exploring #breadth,.exploring #readout{min-height:0}
 }
+
+/* All characters in an exponent share one baseline and one digit style. */
+sup[data-symbols]{font:inherit;vertical-align:baseline;position:relative;top:-.49em;font-size:.68em;line-height:0;letter-spacing:.005em;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+#value sup[data-symbols]{top:-.54em;font-size:.61em}
+#ticks sup[data-symbols]{font-size:.75em;top:-.39em}
+#caption-foot{column-gap:clamp(11px,1.18vw,20px);align-items:center;container-type:inline-size}
+#caption-foot .article{color:#d7e1ee;display:inline-flex;align-items:center;gap:5px;min-height:36px;font:14px/1.28 var(--tool-sans);text-decoration:none}
+#caption-foot .article svg{width:15px;height:15px;color:var(--gold)}
+#caption-foot .article:hover,#caption-foot .article:focus-visible{color:var(--gold);text-decoration:underline}
+@container (max-width:405px){
+ #caption-foot .long-action{display:none}
+ #caption-foot .article{font-size:13px}
+}
+@container (max-width:315px){
+ #caption-foot .article{font-size:12px;min-height:30px}
+ #caption-foot svg{display:none}
+ #caption-foot #inspect{padding-inline:7px}
+}
+@container (max-width:228px){
+ #caption-foot .article{font-size:11px;min-height:27px}
+}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ #caption-foot{width:100%;gap:1px 15px}
+ #caption-foot .article{min-height:31px}
+}
+@media(max-height:500px) and (min-aspect-ratio:6/5){
+ #caption-foot{gap:0 7px}
+ #caption-foot .article{min-height:27px}
+}
+.end-name,#subpixel{position:absolute;pointer-events:none;font:13px/1.22 var(--tool-sans);color:#ebedf5;text-shadow:0 1px 3px #000;text-align:center}
+.end-name{max-width:44%;text-wrap:balance}
+#subpixel{transform:translate(-50%,-12px);color:#ecd6b9;font-size:12px;white-space:nowrap}
+#subpixel i{display:block;width:26px;height:24px;margin:0 auto 5px;background:linear-gradient(#edc78b,#edc78b) center top/1px 8px no-repeat,linear-gradient(#edc78b,#edc78b) center bottom/1px 8px no-repeat,linear-gradient(#edc78b,#edc78b) left center/9px 1px no-repeat,linear-gradient(#edc78b,#edc78b) right center/9px 1px no-repeat}
+@media(max-width:760px){.end-name,#subpixel{font-size:11px}}
