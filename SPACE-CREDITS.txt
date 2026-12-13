@@ -1,5 +1,24 @@
 ORDERS OF MAGNITUDE  /  MISSION SHAPES AND ASTRONOMICAL IMAGERY
 
+Pillars of Creation. Original four-cloud positioning mesh by Leah Hustak
+and Ralf Crawford (STScI), NASA's Universe of Learning. The atlas resamples
+the shape as a volume with simulated density, emission, colour and dust.
+https://science.nasa.gov/asset/webb/pillars-of-creation-model-for-3d-printing/
+
+Jupiter's Great Red Spot, 12 February 2019. NASA/JPL-Caltech/SwRI/MSSS.
+Image processing by Kevin M. Gill, © CC BY. Cropped and projected on a
+curved patch, with scale set by the 2019 width estimate.
+https://science.nasa.gov/photojournal/the-great-red-spot/
+https://creativecommons.org/licenses/by/4.0/
+
+PSR J0030+0451. Modelled X-ray spots from Miller et al. (2019), table 8.
+https://doi.org/10.3847/2041-8213/ab50c5
+
+Asteroid Bennu. NASA/Goddard/University of Arizona. OSIRIS-REx Camera
+Suite global panchromatic mosaic. The 1,024 × 512 preview is draped
+over a coarser radial mesh. The source URL and dimensions appear in the
+atlas methods. https://svs.gsfc.nasa.gov/5069/
+
 The shape and image credits below apply to interactive models and their
 preview renderings. The contributing researchers and institutions have
 not endorsed this atlas. Models have been reoriented, scaled and packed

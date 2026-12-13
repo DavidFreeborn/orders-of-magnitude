@@ -108,7 +108,9 @@ h1 i{font-size:.91em;font-weight:400}
 #track:has(:focus-visible){outline:2px solid var(--gold);outline-offset:4px}
 #tip{position:absolute;bottom:calc(100% + 12px);font:14px/1.4 var(--tool-sans);white-space:nowrap;transform:translateX(-50%);background:#101926;border:1px solid var(--rule);color:var(--ink);padding:6px 10px;pointer-events:none}
 #landmarks{position:relative;justify-content:space-between;padding:0 1.2%;height:clamp(94px,12.1vh,151px);border-top:1px solid var(--hair)}
-.landmark{height:100%;flex:1;position:relative;flex-direction:column;gap:7px;color:#c2cbda;white-space:nowrap}
+.landmark{height:100%;flex:1;min-width:0;position:relative;flex-direction:column;gap:7px;color:#c2cbda;white-space:normal}
+.landmark span{line-height:1.09;max-width:100%;text-wrap:balance}
+@media(max-width:1190px){.landmark span{display:grid;place-items:center;min-height:2.18em}}
 .landmark img{mask-image:radial-gradient(ellipse,#000 60%,transparent 76%);width:clamp(42px,6.05vh,76px);height:clamp(42px,6.05vh,76px);object-fit:contain;transition:transform .2s}
 .landmark:hover img{transform:scale(1.12)}
 .landmark[aria-current]{color:var(--gold)}
@@ -554,4 +556,116 @@ footer{padding:0 var(--space) 24px;border-top:1px solid var(--hair);display:flex
 }
 @media(min-width:530px) and (max-width:760px){
  .landmark{flex-basis:14.285714%}
+}
+/* Keep the scene and the scale in view. Detailed reading happens in the dialog. */
+#atlas{min-height:0;grid-template-columns:minmax(0,1fr)}
+header .tool-navigation{display:flex;width:auto;padding:0;margin:0 16px 0 0;background:none;border:0;min-height:0}
+header .tool-navigation a{display:flex;align-items:center;justify-content:center;width:32px;height:40px;color:#dae3ed;padding:0}
+header .tool-navigation a:hover{color:var(--gold)}
+header .brand{margin-right:auto;white-space:nowrap}
+#units{gap:4px}
+#units b{font-weight:550;letter-spacing:.035em}
+#units[aria-pressed=true]{color:var(--gold);box-shadow:0 1px var(--gold)}
+#segment{z-index:1;overflow:hidden}
+#segment .under{stroke:#060a11cb;stroke-width:4;fill:none}
+#segment .over{stroke:#ffdb87;stroke-width:2;stroke-dasharray:5 4;fill:none}
+#segment .equivalent{stroke-dasharray:none}
+#segment circle{fill:#ffdf91;stroke:#34230c}
+#reference.coincident{visibility:hidden}
+#reference{z-index:1}
+#pair,#pick-label{z-index:2}
+#scale{gap:clamp(6px,1vw,20px)}
+#scale button.play{border:0;color:#d7e4ef}
+#scale button.play:hover,#scale button.play[aria-pressed=true]{color:#ffd18d;background:#efc48b0d}
+#play-smaller svg{transform:scaleX(-1)}
+#hint{position:fixed;z-index:40;pointer-events:none;max-width:min(290px,86vw);font:13px/1.4 var(--tool-sans);padding:7px 11px;border:1px solid #b4c5e154;color:#fff2d9;background:#0a101d}
+#show-methods svg{width:19px;height:19px}
+#content p{overflow-wrap:anywhere}
+@media(max-width:1070px){
+ .actions{gap:14px}
+ .actions .rule{display:none}
+ .actions button:last-child{margin:0}
+ .actions #show-methods span{display:none}
+ .brand img{width:34px}
+ header .tool-navigation{margin-right:10px}
+}
+@media(max-width:930px){
+ .actions button span{display:none}
+ .actions button,.actions button:nth-last-child(-n+2){min-width:37px;margin:0}
+ .actions{gap:4px}
+}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ header{margin-inline:2.1vw}
+ header .tool-navigation{margin-right:5px}
+ #brand img{width:28px}
+ #scale{gap:4px}
+ #scale>button{width:34px}
+ .actions{gap:1px}
+ .actions button,.actions button:nth-last-child(-n+2){min-width:36px;margin:0}
+ .actions button span,.actions .rule{display:none}
+ #atlas{min-height:0}
+ .exploring #caption{min-height:230px}
+}
+@media(max-width:485px){
+ #brand img{display:none}
+ #brand h1{white-space:normal;font-size:19px;width:86px;line-height:.98}
+ .actions button,.actions button:nth-last-child(-n+2){min-width:clamp(29px,9.5vw,39px);margin:0}
+ .actions svg{width:18px;height:18px}
+ header .tool-navigation a{width:27px}
+ .actions{gap:0}
+ #scale>button{width:31px}
+ #scale>button.play{width:29px}
+}
+@media(max-width:760px) and (max-height:740px){
+ .exploring #caption{min-height:150px}
+}
+@media(max-width:760px) and (max-height:580px){
+ #atlas{grid-template-rows:46px 1fr auto}
+ #view-controls button{width:32px;height:32px}
+ #view-controls button+button{margin-top:4px}
+ #scale{height:52px}
+ #landmarks{height:65px}
+ .landmark img{width:31px;height:31px}
+ #story{display:none}
+ #view-controls{gap:0}
+}
+@media(max-height:500px) and (min-aspect-ratio:6/5){
+ #atlas{grid-template-rows:44px minmax(0,1fr) auto}
+ #story,.exploring #story{display:none}
+ #exhibit{display:block}
+ #viewport,.exploring #viewport,.inspecting #viewport{position:absolute;left:34%;top:0;bottom:32px;width:57%;margin:0}
+ #caption,.exploring #caption{position:absolute;left:3%;top:49%;width:30%;min-height:0;transform:translateY(-50%);padding:0;text-align:left}
+ #name,#name.long,#name.longer{font-size:clamp(18px,3.25vw,29px);margin:3px 0 6px}
+ #breadth,#readout,.exploring #breadth,.exploring #readout{position:absolute;left:34%;width:57%;bottom:3px;font-size:11px}
+ #readout{line-height:1.12}
+ #caption #value{font-size:21px}
+ #mode{position:absolute;left:62%;bottom:0;transform:translateX(-50%)}
+ .inspecting #readout{bottom:31px}
+ #caption-foot,#dimension,#represent{justify-content:flex-start;gap:3px 9px}
+ #metric{font-size:12px}
+ #caption-foot button,#represent button{font-size:11px;min-height:28px;padding:3px}
+ #represent{margin-top:3px}
+ #view-controls{top:44%;right:1.8%;transform:translateY(-50%)}
+ #view-controls button{width:30px;height:30px}
+ #view-controls button+button{margin-top:3px}
+ #landmarks{height:62px}
+ #scale{height:51px}
+ #navigation{padding-top:0}
+ .landmark img{width:28px;height:28px}
+ .landmark{gap:1px}
+}
+@media(max-height:365px){#landmarks{display:none}}
+/* Choosing a longer name must never resize the orthographic field. */
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ .exploring #caption{flex:0 0 268px;height:268px;min-height:0}
+ .exploring #breadth,.exploring #readout{flex:0 0 30px;min-height:30px}
+ .exploring #readout{display:grid;place-items:center;line-height:1.18}
+ .exploring #caption.brief #story{display:none}
+}
+@media(max-width:760px) and (max-height:740px){
+ .exploring #caption{flex-basis:165px;height:165px}
+}
+@media(max-height:500px) and (min-aspect-ratio:6/5){
+ .exploring #caption{height:auto}
+ .exploring #breadth,.exploring #readout{min-height:0}
 }

@@ -2,8 +2,12 @@
 
 [Explore the interactive atlas](https://davidfreeborn.github.io/orders-of-magnitude/) · [Download the catalogue and references](https://davidfreeborn.github.io/orders-of-magnitude/catalogue.csv)
 
-Begin beside the Apollo 11 suit and a bald eagle. Scroll to compare lengths from the Planck scale to the observable universe, drag an object to rotate it, or choose any pair from the catalogue.
+Begin beside Neil Armstrong’s spacesuit. About nine footballs, stacked one above another, would reach the top of his helmet. Scroll to travel from the Planck scale to the observable universe. The two triangles play the journey in either direction. Select the active triangle again to pause.
 
+The fifth edition has 339 examples on the main journey and 696 in the index. Select a nearby object to see its measurement, drag to turn it, or choose any two entries in **Compare**. The **SI units** switch shows lengths in metres and masses in kilograms.
+
+- Turn a [grain of quartz sand](https://davidfreeborn.github.io/orders-of-magnitude/#sand) to see the facets revealed by an X-ray scan. Follow the length of a [sperm cell](https://davidfreeborn.github.io/orders-of-magnitude/#sperm) along its curved tail.
+- Look at the [Pillars of Creation](https://davidfreeborn.github.io/orders-of-magnitude/#pillars) from the side. Two of the clouds overlap as seen from Earth.
 - Switch between bonds and model electron density in [water](https://davidfreeborn.github.io/orders-of-magnitude/#water). Trace the folded chains of an [antibody](https://davidfreeborn.github.io/orders-of-magnitude/#antibody).
 - Compare [Hurricane Isabel’s wind radius](https://davidfreeborn.github.io/orders-of-magnitude/#isabel) with [Olympus Mons on Mars](https://davidfreeborn.github.io/orders-of-magnitude/#olympus).
 - Turn [Pan](https://davidfreeborn.github.io/orders-of-magnitude/#pan) edge-on to see its ridge, or follow a [ray of light around a black hole](https://davidfreeborn.github.io/orders-of-magnitude/#solar-hole).
@@ -12,7 +16,7 @@ Begin beside the Apollo 11 suit and a bald eagle. Scroll to compare lengths from
 
 ## Measurements and illustrations
 
-Each entry defines one length. The ruler marks that quantity, which can differ from the visible width of an object. Details & sources explains the measurement, its limits and the depiction. Consult Model and methodology below the instrument for conventions and credits. The original continuous zoom was inspired by Cary and Michael Huang’s [The Scale of the Universe](https://scaleofuniverse.com/).
+Each entry defines one length. Press **M** for the ruler. Where the measurement has physical endpoints, the marks follow the model as it turns. A separate bar gives the full length when the view foreshortens it. Mean diameters and statistical lengths use reference spans. **Details & sources** explains the measurement, lists the evidence and links to further reading on Wikipedia. **Methods** in the top bar gives the conventions and credits. The original continuous zoom was inspired by Cary and Michael Huang’s [The Scale of the Universe](https://scaleofuniverse.com/).
 
 This repository contains the static website. Extract the files together and open index.html to use the atlas offline. The 3D views require WebGL 2. Browsers without it can use rendered previews.
 
