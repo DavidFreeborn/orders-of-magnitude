@@ -12,7 +12,7 @@ button:hover:not(:disabled),a:hover,button[aria-pressed=true]{color:var(--gold)}
 button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 svg{display:block;width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
 [hidden]{display:none!important}
-#symbols,.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%);pointer-events:none}
+#symbols,.sr{position:absolute;top:0;left:0;width:1px;height:1px;overflow:hidden;clip-path:inset(100%);pointer-events:none}
 #atlas{height:100vh;height:100dvh;min-height:580px;position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:clamp(74px,10vh,108px) 1fr auto;background:#040810}
 #sky,#dust,#stars{position:absolute;inset:0;pointer-events:none}
 #sky{overflow:hidden;z-index:-1;background:radial-gradient(ellipse 66% 82% at 63% 43%,#10203a88,#08102033 62%,#02050c00 100%)}
