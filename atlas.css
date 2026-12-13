@@ -317,6 +317,7 @@ footer{padding:0 var(--space) 24px;border-top:1px solid var(--hair);display:flex
    move the point about which the universe is being magnified. */
 #scenery,#labels{position:absolute;inset:0;pointer-events:none}
 #scenery{overflow:hidden}
+#scenery .distances{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#f3ca8d;stroke-width:1.15}
 #scenery img{position:absolute;left:0;top:0;width:256px;height:256px;transform-origin:0 0;pointer-events:none}
 .exploring #model,#scenery{mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
 #focusmark{position:absolute;pointer-events:none;left:0;top:0;color:#efbe76bd;--len:10px;--l:linear-gradient(currentColor,currentColor);background:var(--l) 0 0,var(--l) 0 0,var(--l) 0 100%,var(--l) 0 100%,var(--l) 100% 0,var(--l) 100% 0,var(--l) 100% 100%,var(--l) 100% 100%;background-repeat:no-repeat;background-size:1px var(--len),var(--len) 1px}
@@ -449,6 +450,8 @@ footer{padding:0 var(--space) 24px;border-top:1px solid var(--hair);display:flex
 #represent button[aria-pressed=true]{box-shadow:inset 0 -2px currentColor}
 .skyname.name-only{min-height:0}
 .skyname.name-only small{display:none}
+.skyname.wrap{white-space:normal;text-wrap:balance}
+.skyname.wrap small{white-space:nowrap}
 .object-name small{display:block;font:12px/1.3 var(--tool-sans);color:#aab8ca}
 #extra-hint:not(:empty){font:14px/1.45 var(--tool-sans);margin-bottom:8px}
 #include-all{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;cursor:pointer;padding:5px 13px 5px 3px;font:14px/1.4 var(--tool-sans);border-bottom:1px solid var(--rule)}

@@ -6,7 +6,7 @@ Begin beside Neil Armstrong’s spacesuit. About nine footballs, stacked one abo
 
 The main journey includes 347 examples. In **Object index** you can search all 696 entries. Open **Extra examples** to preview one of the other 349 or tick its box to add it to the journey. The checkbox above the list adds or removes all the current results. Your choices stay in this browser if local storage is available.
 
-Select a nearby object to see its measurement, drag to turn it, or choose any two entries in **Compare**. The **SI units** switch shows lengths in metres and masses in kilograms.
+Every object in the main view shares the same scale, even at the edges of the screen. Select a nearby object to see its measurement, drag to turn it, or choose any two entries in **Compare**. The **SI units** switch shows lengths in metres and masses in kilograms.
 
 - Turn a [grain of quartz sand](https://davidfreeborn.github.io/orders-of-magnitude/#sand) to see the facets revealed by an X-ray scan. Follow the length of a [sperm cell](https://davidfreeborn.github.io/orders-of-magnitude/#sperm) along its curved tail.
 - Look at the [Pillars of Creation](https://davidfreeborn.github.io/orders-of-magnitude/#pillars) from the side. Two of the clouds overlap as seen from Earth. Try **Compare** with the [distance to the Eagle Nebula](https://davidfreeborn.github.io/orders-of-magnitude/#eagle). The tallest pillar is so small by comparison that it may span less than one pixel.
