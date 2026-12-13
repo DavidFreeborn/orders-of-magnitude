@@ -450,6 +450,15 @@ footer{padding:0 var(--space) 24px;border-top:1px solid var(--hair);display:flex
 .skyname.name-only{min-height:0}
 .skyname.name-only small{display:none}
 .object-name small{display:block;font:12px/1.3 var(--tool-sans);color:#aab8ca}
+#extra-hint:not(:empty){font:14px/1.45 var(--tool-sans);margin-bottom:8px}
+#include-all{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;cursor:pointer;padding:5px 13px 5px 3px;font:14px/1.4 var(--tool-sans);border-bottom:1px solid var(--rule)}
+.extra-row{display:grid;grid-template-columns:minmax(0,1fr) 44px;border-bottom:1px solid var(--hair)}
+#content .extra-row .indexrow{border:0}
+.extra-row label{display:grid;place-items:center;cursor:pointer;min-height:44px}
+.extra-row label:hover,#include-all:hover{background:#182231}
+.extra-row input,#include-all input{appearance:auto;accent-color:var(--gold);color-scheme:dark;width:18px;height:18px;flex:none;margin:0;cursor:pointer}
+.extra-row:has(:checked) .object-name{color:var(--gold)}
+#content h3:first-child{margin-top:0}
 #scope{display:flex;margin:10px 27px 0;border-bottom:1px solid var(--rule);gap:20px}
 #scope button{min-height:37px}
 #scope button[aria-pressed=true]{box-shadow:inset 0 -2px currentColor}
@@ -498,7 +507,7 @@ footer{padding:0 var(--space) 24px;border-top:1px solid var(--hair);display:flex
 #pair i{background:#efc48b}
 #pair i:before,#pair i:after{background:#efc48b}
 #content dl div{gap:10px}
-#category{max-width:44%}
+@media(min-width:761px) and (min-aspect-ratio:4/5){#category{max-width:44%}}
 #readout,#massline,#metric{text-wrap:balance}
 @media(min-width:761px) and (min-aspect-ratio:4/5){
  .exploring #breadth,.exploring #readout{bottom:11px}
